@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" id="theme-root" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OYE verse | Creative Studio 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#ff1b6b',
+                            orange: '#ff8c00',
+                            blue: '#00d2ff',
+                            dark: '#0a0a0a',
+                            light: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: all 0.4s ease;
+        }
+
+        .dark body { background-color: #0a0a0a; color: #f5f5f5; }
+        .light body { background-color: #fafafa; color: #1a1a1a; }
+
+        .logo-gradient {
+            background: linear-gradient(to right, #ff1b6b, #ff8c00, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Natural Masonry Grid */
+        .portfolio-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 768px) { .portfolio-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .portfolio-grid { column-count: 3; } }
+
+        .portfolio-item {
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .light .portfolio-item { border: 1px solid rgba(0,0,0,0.05); }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: auto; /* Natural Ratio */
+            display: block;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+        .light .service-card {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        #popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            padding: 2rem;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-main {
+            background: linear-gradient(90deg, #ff1b6b, #ff8c00);
+            padding: 12px 32px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: white;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center px-6 md:px-16 py-6 sticky top-0 z-50 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <img src="https://i.postimg.cc/MTGrRPw7/IMG-20260414-070835-055.jpg" alt="Logo" class="w-10 h-10 rounded-lg shadow-xl">
+            <span class="text-xl font-extrabold tracking-tight uppercase">OYE <span class="logo-gradient">VERSE</span></span>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-500/20 hover:bg-gray-500/10 transition">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-7xl mx-auto px-6 pt-24 pb-16 text-center">
+        <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter mb-8">
+            Digital Experiences <br> <span class="logo-gradient italic text-4xl md:text-7xl">Beyond Imagination.</span>
+        </h1>
+        <p class="text-gray-500 max-w-2xl mx-auto text-lg md:text-xl font-medium mb-10">
+            Premium Graphic Design, Modern Development, and Scalable Ads.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#work" class="btn-main hover:shadow-lg hover:shadow-brand-pink/20">View Portfolio</a>
+        </div>
+    </header>
+
+    <!-- Services -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="service-card p-8 rounded-xl">
+                <span class="text-brand-pink text-xs font-bold uppercase tracking-widest mb-4 block">Visuals</span>
+                <h3 class="text-2xl font-bold mb-3">Graphic Designing</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">High-end brand identity and professional marketing collateral.</p>
+            </div>
+            <div class="service-card p-8 rounded-xl">
+                <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-4 block">Development</span>
+                <h3 class="text-2xl font-bold mb-3">Custom Coding</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Modern, fast, and responsive web solutions built with precision.</p>
+            </div>
+            <div class="service-card p-8 rounded-xl">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-widest mb-4 block">Marketing</span>
+                <h3 class="text-2xl font-bold mb-3">Facebook Ads</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Strategic ad campaigns focused on high ROI and business scale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio (Natural Ratio Masonry) -->
+    <section id="work" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="mb-16">
+            <h2 class="text-4xl font-extrabold tracking-tight mb-2 uppercase">Our <span class="logo-gradient">Craft.</span></h2>
+            <div class="h-1 w-20 bg-brand-pink"></div>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- Images in natural ratio -->
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/dQZcx3MB/IMG-20260414-070433-329.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/L4gFb5dV/IMG-20260414-070435-952.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/8kfg0c8B/IMG-20260414-070437-274.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/Df43M0VQ/IMG-20260414-070438-780.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/G3Tn5t0v/IMG-20260414-070440-859.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/zDHYcvmV/IMG-20260414-070920-243.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/Kc3hHjX1/IMG-20260414-070920-407.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/ZYvzMnkd/IMG-20260414-070920-475.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/3r0QcNMD/IMG-20260414-070920-602.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/Df43M0V0/IMG-20260414-070924-926.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/2jLNKyp8/IMG-20260414-070924-946.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/mk9xzX3K/IMG-20260414-070925-301.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/xjNV48r1/IMG-20260414-070925-572.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/RCJxDhr0/IMG-20260414-070925-805.jpg" alt="Work">
+            </div>
+            <div class="portfolio-item" onclick="openPopup(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/WzZRFWmS/IMG-20260414-070925-841.jpg" alt="Work">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Contact -->
+    <footer class="max-w-7xl mx-auto px-6 py-32 text-center border-t border-gray-500/10 mt-20">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-8 tracking-tighter">Ready to <span class="logo-gradient italic">Collaborate?</span></h2>
+        <a href="https://t.me/ShivayGFX" target="_blank" class="inline-flex items-center gap-3 bg-[#229ED9] text-white px-8 py-4 rounded-full font-bold shadow-xl hover:scale-105 transition duration-300">
+            <i class="fa-brands fa-telegram text-2xl"></i> Contact @ShivayGFX
+        </a>
+        <p class="mt-20 text-gray-500 text-xs font-semibold uppercase tracking-[0.4em]">
+            OYE VERSE STUDIO &copy; 2026 • Premium Digital Agency
+        </p>
+    </footer>
+
+    <!-- Full Image Popup -->
+    <div id="popup-overlay" onclick="closePopup()">
+        <img id="popup-img" src="" class="max-w-full max-h-full rounded shadow-2xl">
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.getElementById('theme-root');
+            const icon = document.getElementById('theme-icon');
+            if (root.classList.contains('dark')) {
+                root.classList.remove('dark');
+                root.classList.add('light');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                root.classList.remove('light');
+                root.classList.add('dark');
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        function openPopup(src) {
+            const overlay = document.getElementById('popup-overlay');
+            const img = document.getElementById('popup-img');
+            img.src = src;
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            document.getElementById('popup-overlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
